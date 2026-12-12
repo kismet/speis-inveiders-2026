@@ -129,14 +129,17 @@ void esplodiBomba (int righe, int colonna) {
     tabellone[righe][colonna] = VUOTO_SYMBOL;
 }
 
+Easy_Asset_t *shot =  NULL;
+
 bool generaSparo () {
     bool sparoPossibile = true;
-
+    if (shot == NULL ) {
+        shot = EDL_LoadAsset("../assets/sounds/player_laser.wav");
+    }
     if (player.spari >= 3)
     {
         sparoPossibile = false;
     }
-
     for (int c = 0; c < COLONNE; c++)
     {
         if (tabellone[26][c] == NAVICELLA_SYMBOL)
@@ -149,13 +152,18 @@ bool generaSparo () {
     }
 
     if (sparoPossibile) {
+        EDL_Play(shot);
         player.spari++;
         tabellone[player.Y-1][player.x] = MISSILE_SYMBOL;
     }
     return sparoPossibile;
 }
+Easy_Asset_t *destroy_alien = NULL;
 
 void avanzaSparo() {
+    if (destroy_alien == NULL ) {
+        destroy_alien = EDL_LoadAsset("../assets/sounds/alien_death.wav");
+    }
     for (int r = 0; r < RIGHE; r++) {
         for (int c = 0; c < COLONNE; c++) {
             if (tabellone[r][c] == MISSILE_SYMBOL) {
@@ -168,6 +176,7 @@ void avanzaSparo() {
                     tabellone[r][c] = VUOTO_SYMBOL;
                     player.spari--;
                     player.punteggio += 100;
+                    EDL_Play(destroy_alien);
                 } else if (tabellone[r-1][c] == BARRIER_SYMBOL) {
                     checkBarriera(c);
                     tabellone[r][c] = VUOTO_SYMBOL;

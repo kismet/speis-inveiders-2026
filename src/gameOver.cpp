@@ -55,8 +55,13 @@ void Load_Over_Assets() {
     over.extraStyle.foreground = white;
     over.extraStyle.size = 50;
 }
+Easy_Asset_t *game_over = NULL;
 
 void gameOver() {
+            if (game_over == NULL) {
+                game_over = EDL_LoadAsset("../assets/sounds/game_over.wav");
+            }
+            EDL_Play(game_over);
             gioco.level = 1;
             Load_Over_Assets();
             SDL_Event event;
