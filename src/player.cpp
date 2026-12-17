@@ -15,6 +15,7 @@
 #include "gameplay.h"
 #include "types.h"
 #include "globals.h"
+#include "SDL3/SDL_timer.h"
 
 void passoSinistro() {
 
@@ -160,6 +161,8 @@ bool generaSparo () {
 }
 Easy_Asset_t *destroy_alien = NULL;
 
+uint64_t tempiEsplosioni[27][23] = {};
+
 void avanzaSparo() {
     if (destroy_alien == NULL ) {
         destroy_alien = EDL_LoadAsset("../assets/sounds/alien_death.wav");
@@ -172,10 +175,14 @@ void avanzaSparo() {
                     player.spari--;
                 }
                 else if (tabellone[r-1][c] == NEMICO_SYMBOL) {
-                    tabellone[r-1][c] = VUOTO_SYMBOL;
+                    tabellone[r-1][c] = '2';
                     tabellone[r][c] = VUOTO_SYMBOL;
+
+                    tempiEsplosioni[r-1][c] = SDL_GetTicks();
+
                     player.spari--;
                     player.punteggio += 100;
+
                     EDL_Play(destroy_alien);
                 } else if (tabellone[r-1][c] == BARRIER_SYMBOL) {
                     checkBarriera(c);
@@ -199,4 +206,24 @@ void avanzaSparo() {
     }
 }
 
+void aggiornaEsplosioni() {
+    uint64_t tempoAttuale = SDL_GetTicks();
 
+    for (int r = 0; r < 27; r++) {
+        for (int c = 0; c < 23; c++) {
+
+            if (tabellone[r][c] == '2') {
+                if (tempoAttuale - tempiEsplosioni[r][c] >= 120) {
+                    tabellone[r][c] = '3';
+                    tempiEsplosioni[r][c] = tempoAttuale;
+                }
+            }
+
+            else if (tabellone[r][c] == '3') {
+                if (tempoAttuale - tempiEsplosioni[r][c] >= 120) {
+                    tabellone[r][c] = VUOTO_SYMBOL;
+                }
+            }
+        }
+    }
+}

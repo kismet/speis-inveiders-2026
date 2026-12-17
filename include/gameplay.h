@@ -50,6 +50,8 @@ bool generaSparo();
 
 void avanzaSparo();
 
+void aggiornaEsplosioni();
+
 void spostaInBassoNemico();
 
 void spostaASinistraNemici();

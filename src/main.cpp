@@ -121,6 +121,8 @@ int main(int argc, char* argv[]) {
     //font e immagine nave
     player.navicella  = EDL_LoadAsset("../assets/sprites/navicella.PNG");
     Easy_Asset_t *nemico = EDL_LoadAsset("../assets/sprites/alieno.PNG");
+    Easy_Asset_t *esplosione2 = EDL_LoadAsset("../assets/sprites/esplosione2.png");
+    Easy_Asset_t *esplosione3 = EDL_LoadAsset("../assets/sprites/esplosione3.png");
     Easy_Asset_t *sparoNemico = EDL_LoadAsset("../assets/sprites/proiettileAlieno.PNG");
     Easy_Asset_t *sparo = EDL_LoadAsset("../assets/sprites/proiettileNavicella.PNG");
     Easy_Asset_t *background = EDL_LoadAsset("../assets/schermate/sfondoInGame.png");
@@ -233,6 +235,8 @@ int main(int argc, char* argv[]) {
 
             spostaNemici();
 
+            aggiornaEsplosioni();
+
             EDL_SetTextStyle(&interfaccia.menuStyle);
             stampaInt(gioco.level, stampaLivello, 64);
             stampaInt(player.punteggio, stampaPunteggio, 64);
@@ -266,6 +270,12 @@ int main(int argc, char* argv[]) {
                     CTabellone[1] = '\0';
                     if (CTabellone[0] == NEMICO_SYMBOL) {
                         EDL_DrawAsset(xscritta,yscritta,nemico, 0, 0.16);
+                    }
+                    else if (CTabellone[0] == '2') {
+                        EDL_DrawAsset(xscritta, yscritta, esplosione2, 0, 0.16);
+                    }
+                    else if (CTabellone[0] == '3') {
+                        EDL_DrawAsset(xscritta, yscritta, esplosione3, 0, 0.16);
                     }
                     else if (CTabellone[0] == MISSILE_NEMICO_E_NEMICO_SYMBOL) {
                         EDL_DrawAsset(xscritta,yscritta,nemico, 0, 0.16);
